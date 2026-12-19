@@ -1,0 +1,377 @@
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #fffaf1 0%,
+    #fff4f3 48%,
+    #f6d9e3 100%
+  );
+  color: #633c49;
+  font-family: Georgia, serif;
+}
+
+.birthday-opening {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 48px 24px;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.birthday-opening h1 {
+  margin: 0;
+  color: #a24665;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.1;
+}
+
+.birthday-opening p {
+  max-width: 32ch;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* タイトルを一文字ずつ表示する */
+.birthday-word,
+.birthday-letter {
+  display: inline-block;
+}
+
+.birthday-letter {
+  animation: birthday-pop 520ms ease-out both;
+}
+
+@keyframes birthday-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ケーキ画像を下から順に見せる */
+.birthday-cake-image {
+  display: block;
+  width: min(80vw, 350px);
+  height: auto;
+  margin-inline: auto;
+  animation: reveal-cake 2s ease-out 1.55s both;
+}
+
+@keyframes reveal-cake {
+  0% {
+    clip-path: inset(100% 0 0);
+  }
+
+  15%,
+  25% {
+    clip-path: inset(84% 0 0);
+  }
+
+  42%,
+  52% {
+    clip-path: inset(59% 0 0);
+  }
+
+  66%,
+  75% {
+    clip-path: inset(42% 0 0);
+  }
+
+  88%,
+  92% {
+    clip-path: inset(23% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-letter,
+  .birthday-cake-image {
+    animation: none;
+  }
+}
+.birthday-illustration {
+  position: relative;
+  width: min(82vw, 440px);
+  margin-inline: auto;
+}
+
+.birthday-illustration .birthday-cake-image {
+  width: min(80%, 350px);
+}
+
+.birthday-panda-image {
+  position: absolute;
+  right: 0;
+  bottom: 2%;
+  width: clamp(68px, 30%, 125px);
+  height: auto;
+  animation: panda-peek 600ms ease-out 3.65s both;
+}
+
+@keyframes panda-peek {
+  0% {
+    opacity: 0;
+    transform: translate(12px, 16px) rotate(7deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) rotate(-4deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-panda-image {
+    animation: none;
+  }
+}
+.birthday-opening[hidden] {
+  display: none;
+}
+
+.birthday-choice {
+  margin-top: 8px;
+}
+
+.birthday-choice p {
+  margin-bottom: 12px;
+}
+
+.birthday-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.birthday-button {
+  justify-self: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #a24665;
+  border-radius: 999px;
+  background: #a24665;
+  color: #fffaf1;
+  font: inherit;
+  cursor: pointer;
+}
+
+.birthday-button--light {
+  background: #fffaf1;
+  color: #833551;
+}
+
+.birthday-button:focus-visible {
+  outline: 2px solid #833551;
+  outline-offset: 3px;
+}
+.wish-card {
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  padding: 24px clamp(20px, 6vw, 38px) 32px;
+  border: 1px solid #d6ac86;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #fffdf6, #fff0f2);
+  box-shadow: 0 16px 40px #8d41521c;
+}
+
+.wish-panda {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.wish-card h2 {
+  margin: 0 0 14px;
+  color: #a24665;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.wish-card .birthday-button {
+  margin-top: 24px;
+}
+#birthday-strip {
+  display: block;
+  width: min(82vw, 320px);
+  height: auto;
+  margin-inline: auto;
+  box-shadow: 0 12px 30px #8d415225;
+}
+
+.photo-picker {
+  position: relative;
+  display: inline-grid;
+  box-sizing: border-box;
+  place-items: center;
+}
+
+.photo-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo-picker:focus-within {
+  outline: 2px solid #833551;
+  outline-offset: 3px;
+}
+
+#photo-status:empty {
+  display: none;
+}
+
+#save-birthday-strip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#photo-booth {
+  place-content: start center;
+  padding-block: 28px 36px;
+}
+
+#photo-booth h2 {
+  margin: 0;
+}
+
+.frame-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.frame-picker select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #b87089;
+  border-radius: 10px;
+  background: #fffaf1;
+  color: #633c49;
+  font: inherit;
+}
+#birthday-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall var(--duration) var(--delay) linear both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(100vh + 24px)) rotate(480deg);
+  }
+}
+/* 各画面の中身を左右中央に置く */
+.birthday-opening {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-inline: clamp(16px, 5vw, 24px);
+}
+
+/* 誕生日カードは最大420px、狭い画面では余白の内側に収める */
+.wish-card {
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+
+/* 画面が狭いときはボタンを次の行へ折り返す */
+.birthday-actions {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+/* Photo Boothは上から並べて、縦にスクロールできるようにする */
+#photo-booth {
+  align-content: start;
+}
+
+#birthday-strip {
+  width: min(100%, 320px);
+  height: auto;
+}
+
+/* スマホ向け */
+@media (max-width: 600px) {
+  .birthday-opening {
+    padding-block: 28px;
+    gap: 12px;
+  }
+
+  .birthday-opening h1 {
+    font-size: clamp(1.85rem, 8.5vw, 2.5rem);
+  }
+
+  .birthday-illustration {
+    width: min(100%, 360px);
+  }
+
+  .wish-card {
+    padding: 22px 18px 28px;
+  }
+
+  .wish-panda {
+    width: 92px;
+  }
+
+  .frame-picker {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .frame-picker select {
+    max-width: 100%;
+  }
+
+  .photo-picker {
+    padding-inline: 14px;
+  }
+}

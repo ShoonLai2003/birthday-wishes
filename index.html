@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wishes</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="birthday-opening" aria-labelledby="birthday-title">
+        <h1 id="birthday-title" lang="en" tabindex="-1">Happy Birthday!</h1>
+        <p lang="en">Wishing you a day full of joy and wonderful memories.</p>
+        <div class="birthday-illustration">
+          <img
+            class="birthday-cake-image"
+            src="./img/birthday-cake.png"
+            alt="Three-tier birthday cake with strawberries and three lit candles"
+            lang="en"
+          >
+          <img
+            class="birthday-panda-image" 
+            src="./img/birthday-panda.png" 
+            alt=""
+          >
+        </div>
+        <div class="birthday-choice" lang="en">
+          <p>Want to see your surprise?</p>
+        
+          <div class="birthday-actions">
+            <button id="show-surprise" class="birthday-button" type="button">
+              Yes, please!
+            </button>
+            <button id="maybe-later" class="birthday-button birthday-button--light" type="button">
+              Maybe later
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="birthday-wish" class="birthday-opening" lang="en" hidden>
+        <article class="wish-card">
+          <img class="wish-panda" src="./img/birthday-panda.png" alt="">
+      
+          <h2 tabindex="-1">A Birthday Wish for You</h2>
+      
+          <p>
+            May this year bring you little joys, big dreams,
+            and beautiful memories.
+          </p>
+      
+          <button id="open-photo-booth" class="birthday-button" type="button">
+            Open Photo Booth
+          </button>
+        </article>
+      </section>
+      
+      <section id="birthday-later" class="birthday-opening" lang="en" hidden>
+        <h2 tabindex="-1">Aw… 🥺</h2>
+        <p>Your surprise will be here whenever you’re ready.</p>
+      
+        <button id="try-surprise" class="birthday-button" type="button">
+          Let’s see it!
+        </button>
+      </section>
+      <section id="photo-booth" class="birthday-opening" lang="en" hidden>
+        <h2 tabindex="-1">Birthday Photo Booth</h2>
+
+        <label class="frame-picker" for="birthday-frame">
+          Frame
+          <select id="birthday-frame">
+            <option value="strawberry">Strawberry Cake</option>
+            <option value="balloons">Ribbons &amp; Balloons</option>
+          </select>
+        </label>
+        <canvas
+          id="birthday-strip"
+          width="720"
+          height="1480"
+          role="img"
+          aria-label="Strawberry birthday frame with three photo slots"
+        ></canvas>
+      
+        <div class="birthday-actions">
+          <label class="birthday-button birthday-button--light photo-picker">
+            Photo 1
+            <input type="file" accept="image/*" data-photo-slot="0">
+          </label>
+      
+          <label class="birthday-button birthday-button--light photo-picker">
+            Photo 2
+            <input type="file" accept="image/*" data-photo-slot="1">
+          </label>
+      
+          <label class="birthday-button birthday-button--light photo-picker">
+            Photo 3
+            <input type="file" accept="image/*" data-photo-slot="2">
+          </label>
+        </div>
+      
+        <p id="photo-status" role="status"></p>
+      
+        <div class="birthday-actions">
+          <button id="save-birthday-strip" class="birthday-button" type="button" disabled>
+            Save PNG
+          </button>
+          <button id="back-to-wish" class="birthday-button birthday-button--light" type="button">
+            Back to the card
+          </button>
+          <button id="replay-birthday" class="birthday-button birthday-button--light" type="button">
+            Replay
+          </button>
+        </div>
+      </section>
+    </main>
+    <div id="birthday-confetti" aria-hidden="true"></div>
+  </body>
+</html>
